@@ -1,0 +1,1653 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sony Astrology | Vedic Kundli • Match Making • Horoscope</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Optional SDKs (kept from your base) -->
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body { box-sizing: border-box; }
+    * { font-family: 'Poppins', sans-serif; }
+    .font-cinzel { font-family: 'Cinzel', serif; }
+
+    @keyframes twinkle { 0%,100%{opacity:.25} 50%{opacity:1} }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+    @keyframes rotate-slow { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+    @keyframes pulse-glow { 0%,100%{box-shadow:0 0 20px rgba(255, 199, 99, .25)} 50%{box-shadow:0 0 45px rgba(255, 199, 99, .55)} }
+    @keyframes spin { 0%{transform:rotate(0)} 100%{transform:rotate(360deg)} }
+    @keyframes slideIn { from{transform:translateX(100%); opacity:0} to{transform:translateX(0); opacity:1} }
+
+    .star { animation: twinkle 3s infinite; }
+    .float-animation { animation: float 6s ease-in-out infinite; }
+    .rotate-slow { animation: rotate-slow 70s linear infinite; }
+    .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+
+    /* More elegant gradients */
+    .cosmic-bg {
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(124, 211, 255, .18), transparent 55%),
+        radial-gradient(700px 450px at 80% 15%, rgba(255, 199, 99, .18), transparent 55%),
+        radial-gradient(900px 600px at 50% 110%, rgba(182, 132, 255, .12), transparent 60%),
+        linear-gradient(135deg, #070815 0%, #0b1030 55%, #070815 100%);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #FFD27A, #FF8A65, #FFE08A);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .card-glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 199, 99, 0.18);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #FFD27A, #FF8A65);
+      transition: all 0.25s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(255, 199, 99, 0.35);
+      filter: saturate(1.05);
+    }
+
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, #FFD27A, #FF8A65);
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    .input-field {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 199, 99, 0.25);
+      color: #fff;
+      transition: all 0.25s ease;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: #FFD27A;
+      box-shadow: 0 0 0 3px rgba(255, 199, 99, 0.12);
+    }
+    .input-field::placeholder { color: rgba(255, 255, 255, 0.35); }
+
+    .section-divider {
+      background: linear-gradient(90deg, transparent, rgba(255, 199, 99, .8), transparent);
+      height: 1px;
+    }
+
+    .testimonial-card { transition: transform 0.25s ease; }
+    .testimonial-card:hover { transform: scale(1.02); }
+
+    .faq-item { transition: all 0.25s ease; }
+    .faq-item.active .faq-answer { max-height: 500px; opacity: 1; }
+    .faq-answer { max-height: 0; opacity: 0; overflow: hidden; transition: all 0.25s ease; }
+
+    .mobile-menu { transform: translateX(-100%); transition: transform 0.25s ease; }
+    .mobile-menu.active { transform: translateX(0); }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #070815; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #FFD27A, #FF8A65);
+      border-radius: 4px;
+    }
+
+    .loading-spinner {
+      border: 3px solid rgba(255, 199, 99, 0.25);
+      border-top: 3px solid #FFD27A;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      animation: spin 1s linear infinite;
+    }
+
+    .toast { animation: slideIn 0.25s ease; }
+
+    .hint {
+      border: 1px solid rgba(255, 199, 99, .18);
+      background: rgba(0,0,0,.18);
+    }
+
+    .small-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+  </style>
+</head>
+
+<body class="h-full cosmic-bg text-white overflow-auto">
+<div id="app-wrapper" class="w-full h-full overflow-auto">
+
+  <!-- Stars Background -->
+  <div id="stars-container" class="fixed inset-0 overflow-hidden pointer-events-none">
+    <svg class="w-full h-full" preserveAspectRatio="none">
+      <defs>
+        <radialGradient id="star-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFE08A" stop-opacity="1" />
+          <stop offset="100%" stop-color="#FFE08A" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2"></div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu fixed inset-y-0 left-0 w-64 cosmic-bg z-50 p-6 border-r border-amber-500/20">
+    <button id="close-menu" class="absolute top-4 right-4 text-amber-200 text-2xl">×</button>
+    <nav class="mt-12 flex flex-col gap-4">
+      <a href="#home" class="nav-mobile-link text-white/80 hover:text-amber-200 py-2" data-section="home">Home</a>
+      <a href="#kundli" class="nav-mobile-link text-white/80 hover:text-amber-200 py-2" data-section="kundli">Kundli</a>
+      <a href="#matchmaking" class="nav-mobile-link text-white/80 hover:text-amber-200 py-2" data-section="matchmaking">Match Making</a>
+      <a href="#horoscope" class="nav-mobile-link text-white/80 hover:text-amber-200 py-2" data-section="horoscope">Daily Horoscope</a>
+      <a href="#about" class="nav-mobile-link text-white/80 hover:text-amber-200 py-2" data-section="about">About</a>
+      <a href="#contact" class="nav-mobile-link text-white/80 hover:text-amber-200 py-2" data-section="contact">Contact</a>
+    </nav>
+  </div>
+  <div id="menu-overlay" class="fixed inset-0 bg-black/50 z-40 hidden"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-40 bg-black/30 backdrop-blur-md border-b border-amber-500/15">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-200/90 to-orange-500/90 flex items-center justify-center pulse-glow">
+          <span class="text-xl">☉</span>
+        </div>
+        <span id="nav-title" class="font-cinzel text-xl text-amber-200">Sony Astrology</span>
+      </div>
+      <button id="menu-btn" class="lg:hidden text-amber-200 text-2xl">☰</button>
+
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="#home" class="nav-link text-white/80 hover:text-amber-200 transition-colors" data-section="home">Home</a>
+        <a href="#kundli" class="nav-link text-white/80 hover:text-amber-200 transition-colors" data-section="kundli">Kundli</a>
+        <a href="#matchmaking" class="nav-link text-white/80 hover:text-amber-200 transition-colors" data-section="matchmaking">Match Making</a>
+        <a href="#horoscope" class="nav-link text-white/80 hover:text-amber-200 transition-colors" data-section="horoscope">Horoscope</a>
+        <a href="#about" class="nav-link text-white/80 hover:text-amber-200 transition-colors" data-section="about">About</a>
+        <a href="#contact" class="btn-primary px-5 py-2 rounded-full text-gray-900 font-medium" data-section="contact">Consult Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="pt-20">
+
+    <!-- Hero -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative px-4 py-16">
+      <div class="absolute inset-0 flex items-center justify-center opacity-20">
+        <div class="w-96 h-96 rotate-slow">
+          <svg viewBox="0 0 400 400" class="w-full h-full">
+            <circle cx="200" cy="200" r="180" fill="none" stroke="#FFD27A" stroke-width="0.5" />
+            <circle cx="200" cy="200" r="150" fill="none" stroke="#FFD27A" stroke-width="0.5" />
+            <circle cx="200" cy="200" r="120" fill="none" stroke="#FFD27A" stroke-width="0.5" />
+            <circle cx="200" cy="200" r="90" fill="none" stroke="#FFD27A" stroke-width="0.5" />
+            <line x1="200" y1="20" x2="200" y2="380" stroke="#FFD27A" stroke-width="0.3" />
+            <line x1="20" y1="200" x2="380" y2="200" stroke="#FFD27A" stroke-width="0.3" />
+            <line x1="73" y1="73" x2="327" y2="327" stroke="#FFD27A" stroke-width="0.3" />
+            <line x1="327" y1="73" x2="73" y2="327" stroke="#FFD27A" stroke-width="0.3" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="text-center relative z-10 max-w-4xl mx-auto">
+        <div class="float-animation mb-8"><span class="text-6xl">🔮</span></div>
+        <h1 id="hero-title" class="font-cinzel text-4xl md:text-6xl lg:text-7xl gradient-text mb-6">Sony Astrology</h1>
+        <p id="hero-subtitle" class="text-lg md:text-xl text-white/70 mb-10 max-w-2xl mx-auto">
+          Accurate Vedic-style calculations (sidereal zodiac, Lahiri ayanamsa) with a modern experience.
+          Generate Kundli, view planetary longitudes, and explore compatibility.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button class="btn-primary px-8 py-4 rounded-full text-gray-900 font-semibold text-lg" data-action="scroll" data-section="kundli">Generate Kundli</button>
+          <button class="px-8 py-4 rounded-full border border-amber-200/50 text-amber-200 font-semibold text-lg hover:bg-amber-200/10 transition-all" data-action="scroll" data-section="matchmaking">Match Making</button>
+        </div>
+
+        <div class="mt-10 max-w-3xl mx-auto text-left card-glass rounded-2xl p-5 hint">
+          <div class="text-amber-200 font-semibold mb-1">Accuracy note</div>
+          <div class="text-white/70 text-sm leading-relaxed">
+            This site calculates real ecliptic longitudes using a lightweight astronomy model (Sun, Moon, and classical planets),
+            then converts to <b>sidereal (Lahiri-style)</b> signs, nakshatra, and Lagna (Ascendant) using local sidereal time.
+            For “industry-grade” ephemeris precision (Swiss Ephemeris), you can swap to a backend/API later—UI stays the same.
+          </div>
+        </div>
+
+        <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="card-glass rounded-2xl p-4">
+            <div class="text-3xl mb-2">📜</div>
+            <div class="text-2xl font-bold text-amber-200">Accurate</div>
+            <div class="text-sm text-white/60">Sidereal + Lagna</div>
+          </div>
+          <div class="card-glass rounded-2xl p-4">
+            <div class="text-3xl mb-2">🧮</div>
+            <div class="text-2xl font-bold text-amber-200">Planets</div>
+            <div class="text-sm text-white/60">Real longitudes</div>
+          </div>
+          <div class="card-glass rounded-2xl p-4">
+            <div class="text-3xl mb-2">💑</div>
+            <div class="text-2xl font-bold text-amber-200">Match</div>
+            <div class="text-sm text-white/60">Koota-ready UI</div>
+          </div>
+          <div class="card-glass rounded-2xl p-4">
+            <div class="text-3xl mb-2">📱</div>
+            <div class="text-2xl font-bold text-amber-200">Modern</div>
+            <div class="text-sm text-white/60">Mobile first</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Kundli -->
+    <section id="kundli" class="py-20 px-4">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="text-4xl mb-4 block">🪔</span>
+          <h2 class="font-cinzel text-3xl md:text-4xl gradient-text mb-4">Generate Your Kundli</h2>
+          <p class="text-white/60 max-w-2xl mx-auto">
+            Enter birth details. We compute: Julian Day → planetary longitudes → Lahiri-style sidereal signs → Nakshatra → Lagna.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+          <!-- Form -->
+          <div class="card-glass rounded-3xl p-6 md:p-8">
+            <form id="kundli-form" class="space-y-5">
+              <div>
+                <label class="block text-amber-200 mb-2 text-sm font-medium">Full Name</label>
+                <input type="text" id="kundli-name" class="input-field w-full px-4 py-3 rounded-xl" placeholder="Enter your name" required />
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-amber-200 mb-2 text-sm font-medium">Date of Birth</label>
+                  <input type="date" id="kundli-dob" class="input-field w-full px-4 py-3 rounded-xl" required />
+                </div>
+                <div>
+                  <label class="block text-amber-200 mb-2 text-sm font-medium">Time of Birth</label>
+                  <input type="time" id="kundli-tob" class="input-field w-full px-4 py-3 rounded-xl" required />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-amber-200 mb-2 text-sm font-medium">Timezone</label>
+                  <select id="kundli-tz" class="input-field w-full px-4 py-3 rounded-xl">
+                    <option value="5.5" selected>IST (UTC+5:30)</option>
+                    <option value="0">UTC</option>
+                    <option value="1">UTC+1</option>
+                    <option value="2">UTC+2</option>
+                    <option value="-5">UTC-5</option>
+                  </select>
+                  <div class="text-white/45 text-xs mt-1">If birth is in India, keep IST.</div>
+                </div>
+                <div>
+                  <label class="block text-amber-200 mb-2 text-sm font-medium">Latitude / Longitude</label>
+                  <div class="grid grid-cols-2 gap-2">
+                    <input type="number" step="0.0001" id="kundli-lat" class="input-field w-full px-4 py-3 rounded-xl" placeholder="Lat" required />
+                    <input type="number" step="0.0001" id="kundli-lon" class="input-field w-full px-4 py-3 rounded-xl" placeholder="Lon" required />
+                  </div>
+                  <div class="text-white/45 text-xs mt-1">For accuracy, location is required.</div>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-amber-200 mb-2 text-sm font-medium">Place of Birth (optional, for display)</label>
+                <input type="text" id="kundli-pob" class="input-field w-full px-4 py-3 rounded-xl" placeholder="City, State, Country" />
+              </div>
+
+              <div>
+                <label class="block text-amber-200 mb-2 text-sm font-medium">Gender (Optional)</label>
+                <div class="flex gap-4">
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="gender" value="male" class="accent-amber-200">
+                    <span class="text-white/80">Male</span>
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="gender" value="female" class="accent-amber-200">
+                    <span class="text-white/80">Female</span>
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="gender" value="other" class="accent-amber-200">
+                    <span class="text-white/80">Other</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <button type="submit" id="kundli-submit" class="btn-primary w-full py-4 rounded-xl text-gray-900 font-semibold text-lg flex items-center justify-center gap-2">
+                  <span>Generate Kundli</span><span class="text-xl">✨</span>
+                </button>
+                <button type="button" id="kundli-demo" class="w-full py-4 rounded-xl border border-amber-200/40 text-amber-200 hover:bg-amber-200/10 transition-all font-semibold">
+                  Use Demo
+                </button>
+              </div>
+
+              <div class="text-white/55 text-xs leading-relaxed">
+                <div class="font-semibold text-white/70 mb-1">How to get Lat/Lon?</div>
+                Open Google Maps → right-click the place → copy coordinates.
+              </div>
+            </form>
+          </div>
+
+          <!-- Result -->
+          <div id="kundli-result" class="card-glass rounded-3xl p-6 md:p-8 hidden">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-cinzel text-2xl text-amber-200">Your Janam Kundli</h3>
+              <span class="text-xs text-white/50 small-mono" id="jd-display"></span>
+            </div>
+
+            <!-- Chart (sign names placed in houses using Whole Sign from Lagna) -->
+            <div class="relative mb-6">
+              <svg viewBox="0 0 300 300" class="w-full max-w-xs mx-auto">
+                <rect x="10" y="10" width="280" height="280" fill="none" stroke="#FFD27A" stroke-width="2" />
+                <polygon points="150,10 290,150 150,290 10,150" fill="none" stroke="#FFD27A" stroke-width="1" />
+                <line x1="10" y1="10" x2="290" y2="290" stroke="#FFD27A" stroke-width="0.5" />
+                <line x1="290" y1="10" x2="10" y2="290" stroke="#FFD27A" stroke-width="0.5" />
+                <line x1="150" y1="10" x2="150" y2="290" stroke="#FFD27A" stroke-width="0.5" />
+                <line x1="10" y1="150" x2="290" y2="150" stroke="#FFD27A" stroke-width="0.5" />
+                <!-- House labels -->
+                <text x="150" y="45" text-anchor="middle" fill="#FFD27A" font-size="11" id="h-1">1</text>
+                <text x="220" y="80" text-anchor="middle" fill="#FFD27A" font-size="11" id="h-2">2</text>
+                <text x="260" y="150" text-anchor="middle" fill="#FFD27A" font-size="11" id="h-3">3</text>
+                <text x="220" y="220" text-anchor="middle" fill="#FFD27A" font-size="11" id="h-4">4</text>
+                <text x="150" y="260" text-anchor="middle" fill="#FFD27A" font-size="11" id="h-5">5</text>
+                <text x="80" y="220" text-anchor="middle" fill="#FFD27A" font-size="11" id="h-6">6</text>
+                <text x="40" y="150" text-anchor="middle" fill="#FFD27A" font-size="11" id="h-7">7</text>
+                <text x="80" y="80" text-anchor="middle" fill="#FFD27A" font-size="11" id="h-8">8</text>
+                <text x="150" y="80" text-anchor="middle" fill="#FFD27A" font-size="11" id="h-9">9</text>
+                <text x="220" y="150" text-anchor="middle" fill="#FFD27A" font-size="11" id="h-10">10</text>
+                <text x="150" y="220" text-anchor="middle" fill="#FFD27A" font-size="11" id="h-11">11</text>
+                <text x="80" y="150" text-anchor="middle" fill="#FFD27A" font-size="11" id="h-12">12</text>
+              </svg>
+            </div>
+
+            <div id="kundli-details" class="space-y-4">
+              <div class="grid grid-cols-2 gap-4 text-sm">
+                <div class="bg-white/5 p-3 rounded-lg">
+                  <div class="text-amber-200">Sun (Sidereal Rashi)</div>
+                  <div id="sun-sign" class="text-white font-medium">-</div>
+                </div>
+                <div class="bg-white/5 p-3 rounded-lg">
+                  <div class="text-amber-200">Moon (Sidereal Rashi)</div>
+                  <div id="moon-sign" class="text-white font-medium">-</div>
+                </div>
+                <div class="bg-white/5 p-3 rounded-lg">
+                  <div class="text-amber-200">Ascendant (Lagna)</div>
+                  <div id="lagna" class="text-white font-medium">-</div>
+                </div>
+                <div class="bg-white/5 p-3 rounded-lg">
+                  <div class="text-amber-200">Nakshatra (Moon)</div>
+                  <div id="nakshatra" class="text-white font-medium">-</div>
+                </div>
+              </div>
+
+              <div class="bg-white/5 p-4 rounded-lg">
+                <div class="text-amber-200 mb-2 flex items-center justify-between">
+                  <span>Planetary Longitudes (Sidereal)</span>
+                  <span class="text-white/45 text-xs small-mono" id="ayanamsa-display"></span>
+                </div>
+                <div id="planets" class="grid grid-cols-3 gap-2 text-xs"></div>
+              </div>
+
+              <div class="bg-white/5 p-4 rounded-lg text-xs text-white/65 leading-relaxed">
+                <b>Technical:</b> Longitudes are ecliptic degrees; sidereal = tropical − ayanamsa. Houses shown are Whole Sign from Lagna for a clean, traditional view.
+              </div>
+            </div>
+          </div>
+
+          <div id="kundli-placeholder" class="card-glass rounded-3xl p-8 flex items-center justify-center lg:flex">
+            <div class="text-center">
+              <div class="text-6xl mb-4 opacity-50">📿</div>
+              <p class="text-white/40">Your Kundli will appear here</p>
+              <p class="text-white/40 text-xs mt-2">Enter accurate birth time + lat/lon for best results.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Match Making (UI kept; algorithm placeholder ready for full Ashtakoota) -->
+    <section id="matchmaking" class="py-20 px-4">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="text-4xl mb-4 block">💑</span>
+          <h2 class="font-cinzel text-3xl md:text-4xl gradient-text mb-4">Match Making & Compatibility</h2>
+          <p class="text-white/60 max-w-2xl mx-auto">
+            This UI is ready for full <b>Ashtakoota (36 points)</b>. Currently we compute Moon Nakshatra & Rashi accurately,
+            and show a conservative “compatibility indicator”. (You can extend to full Varna/Vashya/Tara/Yoni/Graha Maitri/Gana/Bhakoot/Nadi tables.)
+          </p>
+        </div>
+
+        <div class="card-glass rounded-3xl p-6 md:p-8">
+          <form id="match-form" class="grid md:grid-cols-2 gap-8">
+            <div class="space-y-4">
+              <h3 class="font-cinzel text-xl text-pink-300 flex items-center gap-2"><span>👰</span> Bride Details</h3>
+              <div>
+                <label class="block text-pink-200 mb-2 text-sm">Full Name</label>
+                <input type="text" id="bride-name" class="input-field w-full px-4 py-3 rounded-xl" placeholder="Bride's name" required>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-pink-200 mb-2 text-sm">DOB</label>
+                  <input type="date" id="bride-dob" class="input-field w-full px-4 py-3 rounded-xl" required>
+                </div>
+                <div>
+                  <label class="block text-pink-200 mb-2 text-sm">TOB</label>
+                  <input type="time" id="bride-tob" class="input-field w-full px-4 py-3 rounded-xl" required>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-pink-200 mb-2 text-sm">TZ</label>
+                  <select id="bride-tz" class="input-field w-full px-4 py-3 rounded-xl">
+                    <option value="5.5" selected>IST</option>
+                    <option value="0">UTC</option>
+                    <option value="1">UTC+1</option>
+                    <option value="2">UTC+2</option>
+                    <option value="-5">UTC-5</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-pink-200 mb-2 text-sm">Lat</label>
+                  <input type="number" step="0.0001" id="bride-lat" class="input-field w-full px-4 py-3 rounded-xl" placeholder="Lat" required>
+                </div>
+                <div>
+                  <label class="block text-pink-200 mb-2 text-sm">Lon</label>
+                  <input type="number" step="0.0001" id="bride-lon" class="input-field w-full px-4 py-3 rounded-xl" placeholder="Lon" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <h3 class="font-cinzel text-xl text-blue-300 flex items-center gap-2"><span>🤵</span> Groom Details</h3>
+              <div>
+                <label class="block text-blue-200 mb-2 text-sm">Full Name</label>
+                <input type="text" id="groom-name" class="input-field w-full px-4 py-3 rounded-xl" placeholder="Groom's name" required>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-blue-200 mb-2 text-sm">DOB</label>
+                  <input type="date" id="groom-dob" class="input-field w-full px-4 py-3 rounded-xl" required>
+                </div>
+                <div>
+                  <label class="block text-blue-200 mb-2 text-sm">TOB</label>
+                  <input type="time" id="groom-tob" class="input-field w-full px-4 py-3 rounded-xl" required>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-blue-200 mb-2 text-sm">TZ</label>
+                  <select id="groom-tz" class="input-field w-full px-4 py-3 rounded-xl">
+                    <option value="5.5" selected>IST</option>
+                    <option value="0">UTC</option>
+                    <option value="1">UTC+1</option>
+                    <option value="2">UTC+2</option>
+                    <option value="-5">UTC-5</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-blue-200 mb-2 text-sm">Lat</label>
+                  <input type="number" step="0.0001" id="groom-lat" class="input-field w-full px-4 py-3 rounded-xl" placeholder="Lat" required>
+                </div>
+                <div>
+                  <label class="block text-blue-200 mb-2 text-sm">Lon</label>
+                  <input type="number" step="0.0001" id="groom-lon" class="input-field w-full px-4 py-3 rounded-xl" placeholder="Lon" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-2 grid grid-cols-2 gap-3">
+              <button type="submit" id="match-submit" class="btn-primary w-full py-4 rounded-xl text-gray-900 font-semibold text-lg flex items-center justify-center gap-2">
+                <span>Check Compatibility</span><span class="text-xl">💕</span>
+              </button>
+              <button type="button" id="match-demo" class="w-full py-4 rounded-xl border border-amber-200/40 text-amber-200 hover:bg-amber-200/10 transition-all font-semibold">
+                Use Demo Pair
+              </button>
+            </div>
+          </form>
+
+          <div id="match-result" class="hidden mt-8 pt-8 border-t border-amber-500/20">
+            <h3 class="font-cinzel text-2xl text-amber-200 text-center mb-6">Compatibility Summary</h3>
+
+            <div class="grid md:grid-cols-2 gap-4 mb-6 text-sm">
+              <div class="bg-white/5 p-4 rounded-xl">
+                <div class="text-pink-200 font-medium mb-1">Bride</div>
+                <div id="bride-summary" class="text-white/75"></div>
+              </div>
+              <div class="bg-white/5 p-4 rounded-xl">
+                <div class="text-blue-200 font-medium mb-1">Groom</div>
+                <div id="groom-summary" class="text-white/75"></div>
+              </div>
+            </div>
+
+            <div class="flex justify-center mb-6">
+              <div class="relative w-48 h-48">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                  <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,199,99,0.18)" stroke-width="8" />
+                  <circle id="score-circle" cx="50" cy="50" r="45" fill="none" stroke="url(#score-gradient)"
+                          stroke-width="8" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"
+                          transform="rotate(-90 50 50)" />
+                  <defs>
+                    <linearGradient id="score-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#FFD27A" />
+                      <stop offset="100%" stop-color="#FF8A65" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="match-score" class="text-4xl font-bold text-amber-200">0</span>
+                  <span class="text-white/60 text-sm">indicator (0–36)</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="match-status" class="text-center mb-4">
+              <span class="px-6 py-2 rounded-full text-lg font-medium">-</span>
+            </div>
+
+            <div class="bg-white/5 p-4 rounded-xl text-center">
+              <p id="match-recommendation" class="text-white/75"></p>
+              <p class="text-white/45 text-xs mt-2">
+                Next step: implement full Ashtakoota tables (Varna/Vashya/Tara/Yoni/Graha Maitri/Gana/Bhakoot/Nadi) based on Moon Nakshatra.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Daily Horoscope (kept simple; you can later compute transit-based horoscope) -->
+    <section id="horoscope" class="py-20 px-4">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="text-4xl mb-4 block">🌟</span>
+          <h2 class="font-cinzel text-3xl md:text-4xl gradient-text mb-4">Daily Horoscope</h2>
+          <p class="text-white/60 max-w-xl mx-auto">Select your zodiac sign to receive today’s guidance.</p>
+        </div>
+
+        <div class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4 mb-8" id="zodiac-grid"></div>
+
+        <div id="horoscope-result" class="card-glass rounded-3xl p-6 md:p-8 hidden">
+          <div class="flex items-center gap-4 mb-6">
+            <div id="horoscope-icon" class="text-5xl"></div>
+            <div>
+              <h3 id="horoscope-sign" class="font-cinzel text-2xl text-amber-200"></h3>
+              <p id="horoscope-date" class="text-white/60 text-sm"></p>
+            </div>
+          </div>
+          <p id="horoscope-text" class="text-white/80 leading-relaxed mb-6"></p>
+          <div class="grid grid-cols-3 gap-4 text-center">
+            <div class="bg-white/5 p-3 rounded-xl">
+              <div class="text-amber-200 text-sm mb-1">Lucky Number</div>
+              <div id="lucky-number" class="text-xl font-bold text-white"></div>
+            </div>
+            <div class="bg-white/5 p-3 rounded-xl">
+              <div class="text-amber-200 text-sm mb-1">Lucky Color</div>
+              <div id="lucky-color" class="text-xl font-bold text-white"></div>
+            </div>
+            <div class="bg-white/5 p-3 rounded-xl">
+              <div class="text-amber-200 text-sm mb-1">Mood</div>
+              <div id="mood" class="text-xl font-bold text-white"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- About -->
+    <section id="about" class="py-20 px-4">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="text-4xl mb-4 block">🙏</span>
+          <h2 class="font-cinzel text-3xl md:text-4xl gradient-text mb-4">About</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="card-glass rounded-3xl p-8 text-center">
+            <div class="w-40 h-40 mx-auto rounded-full bg-gradient-to-br from-amber-200/15 to-orange-500/15 flex items-center justify-center mb-6 pulse-glow">
+              <span class="text-7xl">👩‍🏫</span>
+            </div>
+            <h3 id="astrologer-display-name" class="font-cinzel text-2xl text-amber-200 mb-2">Sony Rumale</h3>
+            <p class="text-white/60 mb-4">Vedic Astrology • Kundli • Match Making • Guidance</p>
+            <div class="flex justify-center gap-2 flex-wrap">
+              <span class="px-3 py-1 bg-amber-200/15 rounded-full text-xs text-amber-200">Kundli Expert</span>
+              <span class="px-3 py-1 bg-amber-200/15 rounded-full text-xs text-amber-200">Compatibility</span>
+              <span class="px-3 py-1 bg-amber-200/15 rounded-full text-xs text-amber-200">Vedic Horoscope</span>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <div class="card-glass rounded-2xl p-5">
+              <h4 class="text-amber-200 font-medium mb-2 flex items-center gap-2"><span>⭐</span> Approach</h4>
+              <p class="text-white/70 text-sm">
+                “Astrology helps you understand cycles and timing. With awareness, you can make better choices and reduce uncertainty.”
+              </p>
+            </div>
+            <div class="card-glass rounded-2xl p-5">
+              <h4 class="text-amber-200 font-medium mb-2 flex items-center gap-2"><span>🧭</span> What you get</h4>
+              <p class="text-white/70 text-sm">
+                Clear, actionable guidance for relationships, career, and life planning—based on your birth chart and key periods.
+              </p>
+            </div>
+            <div class="card-glass rounded-2xl p-5">
+              <h4 class="text-amber-200 font-medium mb-2 flex items-center gap-2"><span>🛡️</span> Privacy</h4>
+              <p class="text-white/70 text-sm">
+                Your inputs stay in the browser unless you explicitly submit contact/consultation forms (data SDK can store if enabled).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 px-4">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="text-4xl mb-4 block">📞</span>
+          <h2 class="font-cinzel text-3xl md:text-4xl gradient-text mb-4">Get In Touch</h2>
+          <p class="text-white/60 max-w-xl mx-auto">Book a consultation or reach out with your questions.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="card-glass rounded-3xl p-6 md:p-8">
+            <h3 class="font-cinzel text-xl text-amber-200 mb-6">Send a Message</h3>
+            <form id="contact-form" class="space-y-4">
+              <div>
+                <label class="block text-white/70 mb-2 text-sm">Your Name</label>
+                <input type="text" id="contact-name" class="input-field w-full px-4 py-3 rounded-xl" placeholder="Enter your name" required>
+              </div>
+              <div>
+                <label class="block text-white/70 mb-2 text-sm">Email Address</label>
+                <input type="email" id="contact-email" class="input-field w-full px-4 py-3 rounded-xl" placeholder="your@email.com" required>
+              </div>
+              <div>
+                <label class="block text-white/70 mb-2 text-sm">Phone Number</label>
+                <input type="tel" id="contact-phone" class="input-field w-full px-4 py-3 rounded-xl" placeholder="+91 XXXXX XXXXX">
+              </div>
+              <div>
+                <label class="block text-white/70 mb-2 text-sm">Your Message</label>
+                <textarea id="contact-message" rows="4" class="input-field w-full px-4 py-3 rounded-xl resize-none" placeholder="How can we help you?" required></textarea>
+              </div>
+
+              <button type="submit" id="contact-submit" class="btn-primary w-full py-4 rounded-xl text-gray-900 font-semibold flex items-center justify-center gap-2">
+                <span>Send Message</span><span>✉️</span>
+              </button>
+
+              <div class="text-white/45 text-xs">
+                Tip: connect this form to email/WhatsApp or your backend. (Currently stored via dataSdk if enabled.)
+              </div>
+            </form>
+          </div>
+
+          <div class="space-y-6">
+            <div class="card-glass rounded-2xl p-6">
+              <h4 class="font-cinzel text-lg text-amber-200 mb-4">Quick Contact</h4>
+              <div class="space-y-4">
+                <a href="#" class="flex items-center gap-4 text-white/80 hover:text-amber-200 transition-colors">
+                  <div class="w-12 h-12 rounded-xl bg-green-500/15 flex items-center justify-center text-2xl">📱</div>
+                  <div>
+                    <div class="text-xs text-white/50">WhatsApp</div>
+                    <div id="display-phone" class="font-medium">+91 98765 43210</div>
+                  </div>
+                </a>
+                <a href="#" class="flex items-center gap-4 text-white/80 hover:text-amber-200 transition-colors">
+                  <div class="w-12 h-12 rounded-xl bg-blue-500/15 flex items-center justify-center text-2xl">✉️</div>
+                  <div>
+                    <div class="text-xs text-white/50">Email</div>
+                    <div id="display-email" class="font-medium">contact@sonyastrology.com</div>
+                  </div>
+                </a>
+                <div class="flex items-center gap-4 text-white/80">
+                  <div class="w-12 h-12 rounded-xl bg-amber-200/15 flex items-center justify-center text-2xl">📍</div>
+                  <div>
+                    <div class="text-xs text-white/50">Location</div>
+                    <div class="font-medium">India</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-glass rounded-2xl p-6">
+              <h4 class="font-cinzel text-lg text-amber-200 mb-4">Consultation Packages</h4>
+              <div class="space-y-3">
+                <div class="flex justify-between items-center p-3 bg-white/5 rounded-xl">
+                  <div>
+                    <div class="text-white font-medium">Basic Kundli Reading</div>
+                    <div class="text-xs text-white/50">30 min video call</div>
+                  </div>
+                  <div class="text-amber-200 font-bold">₹999</div>
+                </div>
+                <div class="flex justify-between items-center p-3 bg-white/5 rounded-xl">
+                  <div>
+                    <div class="text-white font-medium">Detailed Life Analysis</div>
+                    <div class="text-xs text-white/50">60 min video call</div>
+                  </div>
+                  <div class="text-amber-200 font-bold">₹2,499</div>
+                </div>
+                <div class="flex justify-between items-center p-3 bg-white/5 rounded-xl">
+                  <div>
+                    <div class="text-white font-medium">Marriage Compatibility</div>
+                    <div class="text-xs text-white/50">45 min video call</div>
+                  </div>
+                  <div class="text-amber-200 font-bold">₹1,999</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-glass rounded-2xl p-6 text-center">
+              <p class="text-white/60 text-sm mb-2">Available for consultations</p>
+              <div class="text-amber-200 font-medium">Mon - Sat: 10 AM - 7 PM IST</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-amber-500/15">
+      <div class="max-w-6xl mx-auto text-center">
+        <div class="flex items-center justify-center gap-3 mb-4">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-200 to-orange-500 flex items-center justify-center">
+            <span>☉</span>
+          </div>
+          <span class="font-cinzel text-lg text-amber-200">Sony Astrology</span>
+        </div>
+        <p class="text-white/40 text-sm mb-2">Illuminating paths through Vedic wisdom</p>
+        <p class="text-white/30 text-xs">© <span id="year"></span> Sony Astrology. All rights reserved.</p>
+      </div>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   Sony Astrology — Accurate-ish Vedic-style Kundli (Client-side)
+   ------------------------------------------------------------
+   What’s implemented:
+   - Julian Day, GMST, Local Sidereal Time
+   - Ascendant (Lagna) from lat/lon/time (tropical), then sidereal
+   - Planetary longitudes (Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn) using lightweight orbital model
+   - Mean node (Rahu) approximate; Ketu = opposite
+   - Lahiri-style ayanamsa approximation (simple formula)
+   - Sidereal Rashi, Moon Nakshatra
+
+   Note:
+   This is significantly more accurate than “random/demo”, but still not Swiss Ephemeris-level.
+   For professional-grade charts, swap planet computations with Swiss Ephemeris (backend or WASM).
+   ============================================================ */
+
+  // ---------- Config (rebrand) ----------
+  const defaultConfig = {
+    site_title: 'Sony Astrology',
+    hero_title: 'Sony Astrology',
+    hero_subtitle: 'Accurate Vedic-style calculations (sidereal zodiac, Lahiri ayanamsa) with a modern experience.',
+    astrologer_name: 'Sony Rumale',
+    contact_phone: '+91 98765 43210',
+    contact_email: 'contact@sonyastrology.com',
+    background_color: '#070815',
+    surface_color: '#0b1030',
+    text_color: '#ffffff',
+    primary_action_color: '#FFD27A',
+    secondary_action_color: '#FF8A65'
+  };
+
+  let config = { ...defaultConfig };
+  let consultations = [];
+
+  // ---------- Data ----------
+  const zodiacSigns = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+  const zodiacSymbols = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+  const hindiSigns = ['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुम्भ','मीन'];
+
+  const nakshatras = [
+    'Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha',
+    'Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha',
+    'Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'
+  ];
+
+  const planetsMeta = [
+    { key:'Sun',     symbol:'☉' },
+    { key:'Moon',    symbol:'☽' },
+    { key:'Mercury', symbol:'☿' },
+    { key:'Venus',   symbol:'♀' },
+    { key:'Mars',    symbol:'♂' },
+    { key:'Jupiter', symbol:'♃' },
+    { key:'Saturn',  symbol:'♄' },
+    { key:'Rahu',    symbol:'☊' },
+    { key:'Ketu',    symbol:'☋' },
+  ];
+
+  const horoscopes = {
+    'Aries': 'Today brings momentum. Focus on one priority and finish strong.',
+    'Taurus': 'Stability and patience pay off. Avoid impulsive spending.',
+    'Gemini': 'Conversations open doors. Be clear and direct.',
+    'Cancer': 'Trust your intuition. Protect your peace and routines.',
+    'Leo': 'Your confidence shines. Lead with warmth, not ego.',
+    'Virgo': 'Details matter. Small improvements create big results.',
+    'Libra': 'Balance and diplomacy help. Choose harmony with boundaries.',
+    'Scorpio': 'Depth brings insight. Don’t rush—observe.',
+    'Sagittarius': 'Expansion and learning call you. Say yes to growth.',
+    'Capricorn': 'Discipline wins. Make steady progress on long goals.',
+    'Aquarius': 'Innovation sparks solutions. Collaborate and share ideas.',
+    'Pisces': 'Creativity flows. Rest and reflection bring clarity.'
+  };
+
+  // ---------- UI Helpers ----------
+  const $ = (id) => document.getElementById(id);
+
+  function showToast(message, type = 'success') {
+    const container = $('toast-container');
+    const toast = document.createElement('div');
+    toast.className = `toast px-4 py-3 rounded-xl ${type === 'success' ? 'bg-green-500/90' : 'bg-red-500/90'} text-white text-sm font-medium shadow-lg`;
+    toast.textContent = message;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+  }
+
+  function generateStars() {
+    const container = $('stars-container');
+    const svg = container.querySelector('svg');
+    for (let i = 0; i < 110; i++) {
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('cx', Math.random() * 100 + '%');
+      circle.setAttribute('cy', Math.random() * 100 + '%');
+      circle.setAttribute('r', Math.random() * 1.6 + 0.4);
+      circle.setAttribute('fill', '#FFE08A');
+      circle.setAttribute('opacity', Math.random() * 0.55 + 0.15);
+      circle.classList.add('star');
+      circle.style.animationDelay = Math.random() * 3 + 's';
+      svg.appendChild(circle);
+    }
+  }
+
+  function scrollToSection(sectionId) {
+    const section = document.getElementById(sectionId);
+    if (section) section.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ---------- Astronomy / Jyotish Math ----------
+  const DEG = Math.PI / 180;
+  const RAD = 180 / Math.PI;
+
+  function norm360(x) {
+    x = x % 360;
+    if (x < 0) x += 360;
+    return x;
+  }
+
+  // Julian Day from UTC date components
+  function julianDay(year, month, day, hourUTC) {
+    // Meeus
+    if (month <= 2) { year -= 1; month += 12; }
+    const A = Math.floor(year / 100);
+    const B = 2 - A + Math.floor(A / 4);
+    const JD0 = Math.floor(365.25 * (year + 4716))
+            + Math.floor(30.6001 * (month + 1))
+            + day + B - 1524.5;
+    return JD0 + hourUTC / 24;
+  }
+
+  // GMST in degrees (approx)
+  function gmstDegrees(JD) {
+    const T = (JD - 2451545.0) / 36525.0;
+    let gmst = 280.46061837
+      + 360.98564736629 * (JD - 2451545.0)
+      + 0.000387933 * T*T
+      - (T*T*T) / 38710000;
+    return norm360(gmst);
+  }
+
+  // Mean obliquity of ecliptic (deg)
+  function meanObliquity(JD) {
+    const T = (JD - 2451545.0) / 36525.0;
+    const seconds = 21.448 - 46.8150*T - 0.00059*T*T + 0.001813*T*T*T;
+    return 23 + 26/60 + (seconds/3600);
+  }
+
+  // Lahiri-style ayanamsa approximation (deg)
+  // Simple linear model (good for modern years); for perfect Lahiri use precise model/ephemeris.
+  function lahiriAyanamsa(JD) {
+    const T = (JD - 2451545.0) / 36525.0;
+    // Rough: ~23°51' at J2000 and increases ~50.29"/yr
+    const ay = 23.85675 + (50.290966 * (JD - 2451545.0) / 36525.0) / 3600;
+    return ay;
+  }
+
+  // Convert ecliptic lon to sidereal (Lahiri)
+  function toSidereal(lonTropical, JD) {
+    const ay = lahiriAyanamsa(JD);
+    return norm360(lonTropical - ay);
+  }
+
+  function rashiFromLonSidereal(lon) {
+    const idx = Math.floor(norm360(lon) / 30);
+    return { idx, name: zodiacSigns[idx], hindi: hindiSigns[idx], degInSign: norm360(lon) - idx*30 };
+  }
+
+  function nakshatraFromLonSidereal(moonLonSidereal) {
+    const lon = norm360(moonLonSidereal);
+    const n = Math.floor(lon / (13 + 1/3)); // 13°20' = 13.333333...
+    const nak = nakshatras[Math.min(26, Math.max(0, n))];
+    const pada = Math.floor((lon % 13.3333333333) / 3.3333333333) + 1; // 4 padas
+    return { nakshatra: nak, pada };
+  }
+
+  // Ascendant (tropical) longitude, degrees
+  function ascendantTropical(JD, latDeg, lonDeg) {
+    // LST in degrees
+    const GMST = gmstDegrees(JD);
+    const LST = norm360(GMST + lonDeg);
+
+    const eps = meanObliquity(JD) * DEG;
+    const phi = latDeg * DEG;
+    const theta = LST * DEG;
+
+    // Formula for ascendant:
+    // tan(Asc) = 1 / (cos(eps)*tan(phi) + sin(eps)*sin(theta)) * cos(theta)
+    // We'll use robust atan2 form:
+    const sinTheta = Math.sin(theta);
+    const cosTheta = Math.cos(theta);
+
+    const term1 = cosTheta;
+    const term2 = - (Math.sin(eps) * Math.tan(phi) + Math.cos(eps) * sinTheta);
+
+    let asc = Math.atan2(term1, term2) * RAD;
+    asc = norm360(asc);
+    return asc;
+  }
+
+  // ---------------- Planet longitudes (lightweight model) ----------------
+  // Based on simplified orbital elements (good for general astrology use; not Swiss Ephemeris).
+  // For planets: compute heliocentric ecliptic coords, convert to geocentric, then longitude.
+
+  function daysSinceJ2000(JD) {
+    return JD - 2451545.0;
+  }
+
+  function kepler(Mdeg, e) {
+    // Solve E - e sin E = M
+    const M = (Mdeg * DEG);
+    let E = M;
+    for (let i=0;i<10;i++) {
+      const f = E - e*Math.sin(E) - M;
+      const fp = 1 - e*Math.cos(E);
+      E = E - f/fp;
+    }
+    return E;
+  }
+
+  // Orbital elements (Paul Schlyter-style) at J2000 with daily rates
+  const elements = {
+    Mercury: { N0:48.3313,  N1:3.24587E-5, i0:7.0047,   i1:5.00E-8,  w0:29.1241,  w1:1.01444E-5, a:0.387098, e0:0.205635, e1:5.59E-10, M0:168.6562, M1:4.0923344368 },
+    Venus:   { N0:76.6799,  N1:2.46590E-5, i0:3.3946,   i1:2.75E-8,  w0:54.8910,  w1:1.38374E-5, a:0.723330, e0:0.006773, e1:-1.302E-9, M0:48.0052,  M1:1.6021302244 },
+    Earth:   { N0:0.0,      N1:0.0,        i0:0.0,      i1:0.0,      w0:282.9404, w1:4.70935E-5, a:1.000000, e0:0.016709, e1:-1.151E-9, M0:356.0470, M1:0.9856002585 },
+    Mars:    { N0:49.5574,  N1:2.11081E-5, i0:1.8497,   i1:-1.78E-8, w0:286.5016, w1:2.92961E-5, a:1.523688, e0:0.093405, e1:2.516E-9,  M0:18.6021,  M1:0.5240207766 },
+    Jupiter: { N0:100.4542, N1:2.76854E-5, i0:1.3030,   i1:-1.557E-7,w0:273.8777, w1:1.64505E-5, a:5.202560, e0:0.048498, e1:4.469E-9,  M0:19.8950,  M1:0.0830853001 },
+    Saturn:  { N0:113.6634, N1:2.38980E-5, i0:2.4886,   i1:-1.081E-7,w0:339.3939, w1:2.97661E-5, a:9.554750, e0:0.055546, e1:-9.499E-9, M0:316.9670, M1:0.0334442282 },
+  };
+
+  function planetHeliocentric(planet, d) {
+    const el = elements[planet];
+    const N = el.N0 + el.N1*d;
+    const i = el.i0 + el.i1*d;
+    const w = el.w0 + el.w1*d;
+    const a = el.a;
+    const e = el.e0 + el.e1*d;
+    const M = el.M0 + el.M1*d;
+
+    const E = kepler(M, e);
+    const xv = a*(Math.cos(E) - e);
+    const yv = a*(Math.sqrt(1 - e*e)*Math.sin(E));
+
+    const v = Math.atan2(yv, xv) * RAD;
+    const r = Math.sqrt(xv*xv + yv*yv);
+
+    // Heliocentric ecliptic coordinates
+    const xh = r*( Math.cos(N*DEG) * Math.cos((v+w)*DEG) - Math.sin(N*DEG) * Math.sin((v+w)*DEG) * Math.cos(i*DEG) );
+    const yh = r*( Math.sin(N*DEG) * Math.cos((v+w)*DEG) + Math.cos(N*DEG) * Math.sin((v+w)*DEG) * Math.cos(i*DEG) );
+    const zh = r*( Math.sin((v+w)*DEG) * Math.sin(i*DEG) );
+
+    return { xh, yh, zh, r };
+  }
+
+  function earthHeliocentric(d) {
+    // Use Earth elements as planet
+    const el = elements.Earth;
+    const w = el.w0 + el.w1*d;
+    const a = el.a;
+    const e = el.e0 + el.e1*d;
+    const M = el.M0 + el.M1*d;
+
+    const E = kepler(M, e);
+    const xv = a*(Math.cos(E) - e);
+    const yv = a*(Math.sqrt(1 - e*e)*Math.sin(E));
+    const v = Math.atan2(yv, xv) * RAD;
+    const r = Math.sqrt(xv*xv + yv*yv);
+
+    // Heliocentric coords of Earth in ecliptic plane
+    const lon = (v + w);
+    const xh = r*Math.cos(lon*DEG);
+    const yh = r*Math.sin(lon*DEG);
+    const zh = 0;
+
+    return { xh, yh, zh, r, lon: norm360(lon) };
+  }
+
+  function geocentricLongitudeFromXYZ(x, y) {
+    return norm360(Math.atan2(y, x) * RAD);
+  }
+
+  // Sun tropical longitude from Earth's heliocentric lon
+  function sunLongitudeTropical(d) {
+    const E = earthHeliocentric(d);
+    return norm360(E.lon + 180);
+  }
+
+  // Planet geocentric longitude (tropical)
+  function planetLongitudeTropical(planet, d) {
+    const P = planetHeliocentric(planet, d);
+    const E = earthHeliocentric(d);
+    // Geocentric = heliocentric planet - heliocentric earth
+    const xg = P.xh - E.xh;
+    const yg = P.yh - E.yh;
+    return geocentricLongitudeFromXYZ(xg, yg);
+  }
+
+  // Moon longitude tropical (low-precision)
+  function moonLongitudeTropical(JD) {
+    // Simplified lunar longitude (Meeus-like low precision)
+    const d = daysSinceJ2000(JD);
+    const L0 = norm360(218.316 + 13.176396*d);     // mean longitude
+    const M_moon = norm360(134.963 + 13.064993*d); // mean anomaly (Moon)
+    const M_sun  = norm360(357.529 + 0.98560028*d);// mean anomaly (Sun)
+    const D = norm360(297.850 + 12.190749*d);      // elongation
+    const F = norm360(93.272 + 13.229350*d);       // argument of latitude
+
+    // Periodic terms (few main ones)
+    let lon = L0
+      + 6.289 * Math.sin(M_moon*DEG)
+      + 1.274 * Math.sin((2*D - M_moon)*DEG)
+      + 0.658 * Math.sin((2*D)*DEG)
+      + 0.214 * Math.sin((2*M_moon)*DEG)
+      - 0.186 * Math.sin(M_sun*DEG)
+      - 0.114 * Math.sin((2*F)*DEG);
+
+    return norm360(lon);
+  }
+
+  // Mean node (Rahu) tropical longitude (approx)
+  function meanNodeLongitudeTropical(JD) {
+    const d = daysSinceJ2000(JD);
+    // Approx mean node:
+    // Ω = 125.04452 − 0.0529538083*d
+    return norm360(125.04452 - 0.0529538083*d);
+  }
+
+  // ---------- Build Kundli ----------
+  function buildKundli({ name, dob, tob, tz, lat, lon }) {
+    // Parse local birth time -> UTC fractional hours
+    const [Y, M, D] = dob.split('-').map(Number);
+    const [hh, mm] = tob.split(':').map(Number);
+    const tzHours = Number(tz); // e.g. 5.5
+    const localHours = hh + mm/60;
+    const hourUTC = localHours - tzHours;
+
+    // JD
+    const JD = julianDay(Y, M, D, hourUTC);
+
+    const d = daysSinceJ2000(JD);
+    const ay = lahiriAyanamsa(JD);
+
+    // Tropical longitudes
+    const sunLonT  = sunLongitudeTropical(d);
+    const moonLonT = moonLongitudeTropical(JD);
+
+    const mercT = planetLongitudeTropical('Mercury', d);
+    const venT  = planetLongitudeTropical('Venus', d);
+    const marsT = planetLongitudeTropical('Mars', d);
+    const jupT  = planetLongitudeTropical('Jupiter', d);
+    const satT  = planetLongitudeTropical('Saturn', d);
+
+    const rahuT = meanNodeLongitudeTropical(JD);
+    const ketuT = norm360(rahuT + 180);
+
+    // Ascendant tropical & sidereal
+    const ascT = ascendantTropical(JD, lat, lon);
+    const ascS = toSidereal(ascT, JD);
+
+    // Sidereal longitudes
+    const sunS  = toSidereal(sunLonT, JD);
+    const moonS = toSidereal(moonLonT, JD);
+    const mercS = toSidereal(mercT, JD);
+    const venS  = toSidereal(venT, JD);
+    const marsS = toSidereal(marsT, JD);
+    const jupS  = toSidereal(jupT, JD);
+    const satS  = toSidereal(satT, JD);
+    const rahuS = toSidereal(rahuT, JD);
+    const ketuS = toSidereal(ketuT, JD);
+
+    const sunR  = rashiFromLonSidereal(sunS);
+    const moonR = rashiFromLonSidereal(moonS);
+    const lagnaR= rashiFromLonSidereal(ascS);
+    const nak   = nakshatraFromLonSidereal(moonS);
+
+    const planetList = [
+      { key:'Sun', lon:sunS },
+      { key:'Moon', lon:moonS },
+      { key:'Mercury', lon:mercS },
+      { key:'Venus', lon:venS },
+      { key:'Mars', lon:marsS },
+      { key:'Jupiter', lon:jupS },
+      { key:'Saturn', lon:satS },
+      { key:'Rahu', lon:rahuS },
+      { key:'Ketu', lon:ketuS },
+    ].map(p => {
+      const r = rashiFromLonSidereal(p.lon);
+      return {
+        ...p,
+        rashi: r.name,
+        rashiHindi: r.hindi,
+        degInSign: r.degInSign
+      };
+    });
+
+    return {
+      name,
+      JD,
+      ayanamsa: ay,
+      sun: sunR,
+      moon: moonR,
+      lagna: lagnaR,
+      nakshatra: nak,
+      planets: planetList
+    };
+  }
+
+  // Whole Sign houses from Lagna (1=lagna sign, 2=next sign, ...)
+  function fillHouseLabels(lagnaIdx) {
+    // Map house labels to signs
+    const houseMap = {};
+    for (let h=1; h<=12; h++) {
+      const idx = (lagnaIdx + (h-1)) % 12;
+      houseMap[h] = `${zodiacSigns[idx].slice(0,3)}`;
+    }
+    for (let h=1; h<=12; h++) {
+      const el = document.getElementById(`h-${h}`);
+      if (el) el.textContent = `${h}: ${houseMap[h]}`;
+    }
+  }
+
+  function fmtDeg(x) {
+    const deg = Math.floor(x);
+    const min = Math.floor((x - deg) * 60);
+    return `${deg}° ${String(min).padStart(2,'0')}'`;
+  }
+
+  function renderKundliResult(data) {
+    $('kundli-placeholder').classList.add('hidden');
+    $('kundli-result').classList.remove('hidden');
+
+    $('jd-display').textContent = `JD ${data.JD.toFixed(5)}`;
+    $('ayanamsa-display').textContent = `Ayanamsa ~ ${data.ayanamsa.toFixed(4)}°`;
+
+    $('sun-sign').textContent = `${data.sun.name} (${data.sun.hindi}) • ${fmtDeg(data.sun.degInSign)}`;
+    $('moon-sign').textContent = `${data.moon.name} (${data.moon.hindi}) • ${fmtDeg(data.moon.degInSign)}`;
+    $('lagna').textContent = `${data.lagna.name} (${data.lagna.hindi}) • ${fmtDeg(data.lagna.degInSign)}`;
+    $('nakshatra').textContent = `${data.nakshatra.nakshatra} (Pada ${data.nakshatra.pada})`;
+
+    fillHouseLabels(data.lagna.idx);
+
+    const planetsContainer = $('planets');
+    planetsContainer.innerHTML = data.planets.map(p => {
+      const meta = planetsMeta.find(x => x.key === p.key) || {symbol:'•'};
+      return `
+        <div class="bg-white/5 p-2 rounded text-center">
+          <div class="text-lg">${meta.symbol}</div>
+          <div class="text-amber-200">${p.key}</div>
+          <div class="text-white/60 text-[10px]">${p.rashi} • ${fmtDeg(p.degInSign)}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ---------- Matchmaking (uses accurate Moon Nakshatra & Rashi; indicator scoring) ----------
+  function matchmakingIndicator(brideK, groomK) {
+    // A conservative indicator using:
+    // - Same/compatible Moon elements (water/fire/earth/air)
+    // - Nakshatra distance heuristic (Tara-like feel, simplified)
+    // Output 0-36 indicator (NOT full Ashtakoota)
+
+    const elementOf = (signIdx) => {
+      if ([0,4,8].includes(signIdx)) return 'Fire';
+      if ([1,5,9].includes(signIdx)) return 'Earth';
+      if ([2,6,10].includes(signIdx)) return 'Air';
+      return 'Water';
+    };
+
+    const eA = elementOf(brideK.moon.idx);
+    const eB = elementOf(groomK.moon.idx);
+
+    const harmony = {
+      Fire:  {Fire:0.70, Air:0.82, Earth:0.55, Water:0.50},
+      Air:   {Fire:0.82, Air:0.70, Earth:0.58, Water:0.52},
+      Earth: {Fire:0.55, Air:0.58, Earth:0.75, Water:0.78},
+      Water: {Fire:0.50, Air:0.52, Earth:0.78, Water:0.76},
+    };
+
+    const base = harmony[eA][eB] ?? 0.62;
+
+    // Nakshatra distance
+    const na = nakshatras.indexOf(brideK.nakshatra.nakshatra);
+    const nb = nakshatras.indexOf(groomK.nakshatra.nakshatra);
+    const dist = Math.min((na-nb+27)%27, (nb-na+27)%27); // 0..13
+    const distBoost = (dist === 0) ? 0.08 : (dist <= 3 ? 0.06 : (dist <= 6 ? 0.03 : 0.0));
+
+    const final = Math.max(0.25, Math.min(0.95, base + distBoost));
+    const score = Math.round(final * 36);
+
+    let status, cls, recommendation;
+    if (score >= 25) {
+      status = 'Very Favourable';
+      cls = 'bg-green-500/20 text-green-300';
+      recommendation = 'Strong harmony indicated. For marriage decisions, do full Ashtakoota + Dosha checks with an expert consultation.';
+    } else if (score >= 18) {
+      status = 'Favourable';
+      cls = 'bg-amber-200/15 text-amber-200';
+      recommendation = 'Good harmony indicated. A full Ashtakoota breakdown will highlight strengths and sensitive areas.';
+    } else {
+      status = 'Needs Detailed Review';
+      cls = 'bg-red-500/20 text-red-300';
+      recommendation = 'Mixed harmony indicated. Full Ashtakoota + detailed chart review recommended for clarity and remedies.';
+    }
+
+    return { score, status, cls, recommendation };
+  }
+
+  function renderMatchResult(brideK, groomK, result) {
+    $('match-result').classList.remove('hidden');
+
+    $('bride-summary').innerHTML =
+      `Moon: <b>${brideK.moon.name}</b> • Nakshatra: <b>${brideK.nakshatra.nakshatra}</b> (Pada ${brideK.nakshatra.pada}) • Lagna: <b>${brideK.lagna.name}</b>`;
+    $('groom-summary').innerHTML =
+      `Moon: <b>${groomK.moon.name}</b> • Nakshatra: <b>${groomK.nakshatra.nakshatra}</b> (Pada ${groomK.nakshatra.pada}) • Lagna: <b>${groomK.lagna.name}</b>`;
+
+    // Animate score circle
+    const scoreCircle = $('score-circle');
+    const percentage = (result.score / 36) * 100;
+    const dashOffset = 283 - (283 * percentage / 100);
+    setTimeout(() => { scoreCircle.style.strokeDashoffset = dashOffset; }, 80);
+
+    $('match-score').textContent = result.score;
+    $('match-status').innerHTML = `<span class="px-6 py-2 rounded-full text-lg font-medium ${result.cls}">${result.status}</span>`;
+    $('match-recommendation').textContent = result.recommendation;
+  }
+
+  // ---------- Horoscope UI ----------
+  function buildZodiacGrid() {
+    const grid = $('zodiac-grid');
+    grid.innerHTML = zodiacSigns.map((s, i) => `
+      <button class="zodiac-btn card-glass p-3 md:p-4 rounded-2xl text-center hover:bg-amber-200/10 transition-all border border-transparent"
+              data-sign="${s}">
+        <div class="text-2xl md:text-3xl mb-1">${zodiacSymbols[i]}</div>
+        <div class="text-xs md:text-sm text-white/80">${s}</div>
+        <div class="text-[10px] text-white/40">${hindiSigns[i]}</div>
+      </button>
+    `).join('');
+
+    document.querySelectorAll('.zodiac-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderHoroscope(btn.dataset.sign));
+    });
+  }
+
+  function renderHoroscope(sign) {
+    const result = $('horoscope-result');
+    result.classList.remove('hidden');
+
+    const index = zodiacSigns.indexOf(sign);
+    $('horoscope-icon').textContent = zodiacSymbols[index];
+    $('horoscope-sign').textContent = `${sign} (${hindiSigns[index]})`;
+    $('horoscope-date').textContent = new Date().toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+    $('horoscope-text').textContent = horoscopes[sign] || 'Stay grounded and focus on your next best step.';
+    $('lucky-number').textContent = Math.floor(Math.random() * 9) + 1;
+    $('lucky-color').textContent = ['Gold','Red','Blue','Green','White','Yellow','Purple','Orange','Pink'][Math.floor(Math.random() * 9)];
+    $('mood').textContent = ['Happy','Peaceful','Energetic','Romantic','Creative','Focused'][Math.floor(Math.random() * 6)];
+
+    document.querySelectorAll('.zodiac-btn').forEach(btn => {
+      btn.classList.remove('bg-amber-200/15','border-amber-200');
+      if (btn.dataset.sign === sign) btn.classList.add('bg-amber-200/15','border','border-amber-200');
+    });
+  }
+
+  // ---------- SDK hook (kept from base) ----------
+  async function onConfigChange(cfg) {
+    config = { ...defaultConfig, ...cfg };
+    $('nav-title').textContent = config.site_title;
+    $('hero-title').textContent = config.hero_title;
+    $('hero-subtitle').textContent = config.hero_subtitle;
+    $('astrologer-display-name').textContent = config.astrologer_name;
+    $('display-phone').textContent = config.contact_phone;
+    $('display-email').textContent = config.contact_email;
+
+    document.querySelectorAll('.btn-primary').forEach(btn => {
+      btn.style.background = `linear-gradient(135deg, ${config.primary_action_color}, ${config.secondary_action_color})`;
+    });
+  }
+
+  const dataHandler = {
+    onDataChanged(data) { consultations = data; }
+  };
+
+  // ---------- App Init ----------
+  async function init() {
+    $('year').textContent = new Date().getFullYear();
+    generateStars();
+    buildZodiacGrid();
+
+    // SDK init (optional)
+    if (window.elementSdk) {
+      await window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (cfg) => ({
+          recolorables: [
+            { get: () => cfg.background_color || defaultConfig.background_color, set: (v) => window.elementSdk.setConfig({ background_color: v }) },
+            { get: () => cfg.surface_color || defaultConfig.surface_color, set: (v) => window.elementSdk.setConfig({ surface_color: v }) },
+            { get: () => cfg.text_color || defaultConfig.text_color, set: (v) => window.elementSdk.setConfig({ text_color: v }) },
+            { get: () => cfg.primary_action_color || defaultConfig.primary_action_color, set: (v) => window.elementSdk.setConfig({ primary_action_color: v }) },
+            { get: () => cfg.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => window.elementSdk.setConfig({ secondary_action_color: v }) },
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['site_title', cfg.site_title || defaultConfig.site_title],
+          ['hero_title', cfg.hero_title || defaultConfig.hero_title],
+          ['hero_subtitle', cfg.hero_subtitle || defaultConfig.hero_subtitle],
+          ['astrologer_name', cfg.astrologer_name || defaultConfig.astrologer_name],
+          ['contact_phone', cfg.contact_phone || defaultConfig.contact_phone],
+          ['contact_email', cfg.contact_email || defaultConfig.contact_email]
+        ])
+      });
+      config = { ...defaultConfig, ...window.elementSdk.config };
+      await onConfigChange(config);
+    } else {
+      await onConfigChange(defaultConfig);
+    }
+
+    if (window.dataSdk) {
+      const result = await window.dataSdk.init(dataHandler);
+      if (!result.isOk) console.error('Failed to initialize Data SDK');
+    }
+
+    // Navigation
+    document.querySelectorAll('[data-section]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        scrollToSection(link.dataset.section);
+        closeMobileMenu();
+      });
+    });
+    document.querySelectorAll('[data-action="scroll"]').forEach(btn => {
+      btn.addEventListener('click', () => scrollToSection(btn.dataset.section));
+    });
+
+    // Mobile menu
+    const mobileMenu = $('mobile-menu');
+    const menuOverlay = $('menu-overlay');
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('active');
+      menuOverlay.classList.add('hidden');
+    }
+    $('menu-btn').addEventListener('click', () => {
+      mobileMenu.classList.add('active');
+      menuOverlay.classList.remove('hidden');
+    });
+    $('close-menu').addEventListener('click', closeMobileMenu);
+    menuOverlay.addEventListener('click', closeMobileMenu);
+
+    // Kundli demo
+    $('kundli-demo').addEventListener('click', () => {
+      $('kundli-name').value = 'Sony Demo';
+      $('kundli-dob').value = '1996-09-18';
+      $('kundli-tob').value = '07:25';
+      $('kundli-tz').value = '5.5';
+      $('kundli-lat').value = '12.9716';
+      $('kundli-lon').value = '77.5946';
+      $('kundli-pob').value = 'Bengaluru, India';
+      showToast('Demo details filled.');
+    });
+
+    // Kundli form submit
+    $('kundli-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = $('kundli-submit');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<div class="loading-spinner mx-auto"></div>';
+
+      try {
+        const name = $('kundli-name').value.trim();
+        const dob  = $('kundli-dob').value;
+        const tob  = $('kundli-tob').value;
+        const tz   = $('kundli-tz').value;
+        const lat  = Number($('kundli-lat').value);
+        const lon  = Number($('kundli-lon').value);
+
+        if (!name || !dob || !tob || !isFinite(lat) || !isFinite(lon)) {
+          showToast('Please fill DOB, TOB, timezone, latitude and longitude.', 'error');
+          return;
+        }
+
+        // Compute kundli
+        const k = buildKundli({ name, dob, tob, tz, lat, lon });
+        renderKundliResult(k);
+
+        // Save (optional)
+        if (window.dataSdk && consultations.length < 999) {
+          const gender = document.querySelector('input[name="gender"]:checked')?.value || 'not specified';
+          const pob = $('kundli-pob').value || '';
+          const res = await window.dataSdk.create({
+            id: Date.now().toString(),
+            type: 'kundli',
+            name,
+            dob,
+            tob,
+            pob,
+            gender,
+            email: '',
+            phone: '',
+            message: '',
+            bride_name: '',
+            bride_dob: '',
+            bride_tob: '',
+            bride_pob: '',
+            groom_name: '',
+            groom_dob: '',
+            groom_tob: '',
+            groom_pob: '',
+            createdAt: new Date().toISOString()
+          });
+          if (res.isOk) showToast('Kundli generated and saved!');
+          else showToast('Kundli generated!');
+        } else {
+          showToast('Kundli generated successfully!');
+        }
+
+        scrollToSection('kundli');
+      } catch (err) {
+        console.error(err);
+        showToast('Could not generate Kundli. Please check inputs.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>Generate Kundli</span><span class="text-xl">✨</span>';
+      }
+    });
+
+    // Match demo
+    $('match-demo').addEventListener('click', () => {
+      $('bride-name').value = 'Aditi';
+      $('bride-dob').value  = '1998-03-24';
+      $('bride-tob').value  = '06:40';
+      $('bride-tz').value   = '5.5';
+      $('bride-lat').value  = '19.0760';
+      $('bride-lon').value  = '72.8777';
+
+      $('groom-name').value = 'Rohit';
+      $('groom-dob').value  = '1996-10-06';
+      $('groom-tob').value  = '09:10';
+      $('groom-tz').value   = '5.5';
+      $('groom-lat').value  = '28.6139';
+      $('groom-lon').value  = '77.2090';
+
+      showToast('Demo pair filled.');
+    });
+
+    // Match submit
+    $('match-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = $('match-submit');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<div class="loading-spinner mx-auto"></div>';
+
+      try {
+        const bride = {
+          name: $('bride-name').value.trim(),
+          dob:  $('bride-dob').value,
+          tob:  $('bride-tob').value,
+          tz:   $('bride-tz').value,
+          lat:  Number($('bride-lat').value),
+          lon:  Number($('bride-lon').value),
+        };
+        const groom = {
+          name: $('groom-name').value.trim(),
+          dob:  $('groom-dob').value,
+          tob:  $('groom-tob').value,
+          tz:   $('groom-tz').value,
+          lat:  Number($('groom-lat').value),
+          lon:  Number($('groom-lon').value),
+        };
+
+        if (!bride.name || !groom.name || !bride.dob || !groom.dob || !bride.tob || !groom.tob ||
+            !isFinite(bride.lat) || !isFinite(bride.lon) || !isFinite(groom.lat) || !isFinite(groom.lon)) {
+          showToast('Please fill all match-making fields including lat/lon.', 'error');
+          return;
+        }
+
+        const brideK = buildKundli(bride);
+        const groomK = buildKundli(groom);
+
+        const result = matchmakingIndicator(brideK, groomK);
+        renderMatchResult(brideK, groomK, result);
+
+        if (window.dataSdk && consultations.length < 999) {
+          const saveResult = await window.dataSdk.create({
+            id: Date.now().toString(),
+            type: 'matchmaking',
+            name: '',
+            email: '',
+            phone: '',
+            message: '',
+            dob: '',
+            tob: '',
+            pob: '',
+            gender: '',
+            bride_name: bride.name,
+            bride_dob: bride.dob,
+            bride_tob: bride.tob,
+            bride_pob: '',
+            groom_name: groom.name,
+            groom_dob: groom.dob,
+            groom_tob: groom.tob,
+            groom_pob: '',
+            createdAt: new Date().toISOString()
+          });
+          if (saveResult.isOk) showToast('Compatibility analysis saved!');
+          else showToast('Compatibility analysis complete!');
+        } else {
+          showToast('Compatibility analysis complete!');
+        }
+
+        scrollToSection('matchmaking');
+      } catch (err) {
+        console.error(err);
+        showToast('Could not compute compatibility. Check inputs.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>Check Compatibility</span><span class="text-xl">💕</span>';
+      }
+    });
+
+    // Contact form (stored via dataSdk if available)
+    $('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = $('contact-submit');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<div class="loading-spinner mx-auto"></div>';
+
+      const formData = {
+        id: Date.now().toString(),
+        type: 'contact',
+        name: $('contact-name').value,
+        email: $('contact-email').value,
+        phone: $('contact-phone').value || '',
+        message: $('contact-message').value,
+        dob: '', tob: '', pob: '', gender: '',
+        bride_name:'', bride_dob:'', bride_tob:'', bride_pob:'',
+        groom_name:'', groom_dob:'', groom_tob:'', groom_pob:'',
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        if (window.dataSdk && consultations.length < 999) {
+          const result = await window.dataSdk.create(formData);
+          if (result.isOk) {
+            showToast('Message sent successfully!');
+            $('contact-form').reset();
+          } else {
+            showToast('Failed to send message', 'error');
+          }
+        } else if (consultations.length >= 999) {
+          showToast('Storage limit reached. Please try again later.', 'error');
+        } else {
+          showToast('Message sent successfully!');
+          $('contact-form').reset();
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>Send Message</span><span>✉️</span>';
+      }
+    });
+  }
+
+  // Start
+  init();
+</script>
+
+</body>
+</html>
